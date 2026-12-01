@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Austin Nielson — Statistics Student at BYU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b0e14;
+      --bg-secondary: #121721;
+      --bg-elevated: #171d29;
+      --border-color: #232b3a;
+      --border-hover: #38bdf8;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --accent-secondary: #34d399;
+      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+      --nav-height: 68px;
+      --transition: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      line-height: 1.65;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(52, 211, 153, 0.04) 0%, transparent 45%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Sticky Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background-color: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-symbol {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link,
+    .dropdown-toggle {
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 0.5rem 0.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active,
+    .dropdown-toggle:hover,
+    .nav-item.open > .dropdown-toggle {
+      color: var(--text-primary);
+    }
+
+    .nav-link.active::before {
+      content: ">";
+      color: var(--accent);
+      margin-right: 0.35rem;
+    }
+
+    .chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--transition);
+    }
+
+    .nav-item:hover .chevron,
+    .nav-item.open .chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 0.65rem);
+      right: 0;
+      min-width: 280px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.5rem;
+      list-style: none;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+    }
+
+    .dropdown-menu::before {
+      content: "";
+      position: absolute;
+      top: -0.75rem;
+      left: 0;
+      right: 0;
+      height: 0.75rem;
+    }
+
+    @media (min-width: 769px) {
+      .nav-item:hover .dropdown-menu,
+      .nav-item:focus-within .dropdown-menu,
+      .nav-item.open .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+    }
+
+    .dropdown-menu.show-mobile {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-link {
+      display: flex;
+      flex-direction: column;
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .dropdown-link:hover {
+      background-color: rgba(56, 189, 248, 0.08);
+    }
+
+    .dropdown-title {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dropdown-link:hover .dropdown-title {
+      color: var(--accent);
+    }
+
+    .dropdown-tag {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* Mobile Hamburger Toggle */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-primary);
+      padding: 0.45rem 0.6rem;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      transition: border-color var(--transition);
+    }
+
+    .mobile-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    /* Main Content & Hero Section */
+    main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      padding: 6.5rem 0 5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--accent);
+      background-color: var(--accent-glow);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.75rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-secondary);
+      box-shadow: 0 0 8px var(--accent-secondary);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.55ch;
+      height: 1em;
+      background-color: var(--accent);
+      vertical-align: -0.12em;
+      margin-left: 0.15rem;
+      animation: blink 1.05s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .hero-bio {
+      max-width: 680px;
+      font-size: 1.02rem;
+      font-weight: 300;
+      color: var(--text-secondary);
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-bio strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #071018;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: #7dd3fc;
+      border-color: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color var(--transition), transform var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-meta {
+      font-size: 0.76rem;
+      color: var(--accent-secondary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .stack-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .stack-pill {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.7rem;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      color: var(--text-primary);
+    }
+
+    /* Contact Footer */
+    .footer {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--text-primary);
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background-color: var(--bg-secondary);
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .footer-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background-color: var(--bg-secondary);
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.75rem 1.5rem 1.25rem;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-item {
+        border-bottom: 1px solid rgba(35, 43, 58, 0.6);
+      }
+
+      .nav-item:last-child {
+        border-bottom: none;
+      }
+
+      .nav-link,
+      .dropdown-toggle {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0.85rem 0;
+        font-size: 0.92rem;
+      }
+
+      .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        background-color: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        margin-bottom: 0.75rem;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .dropdown-menu.show-mobile {
+        display: block;
+      }
+
+      .hero {
+        padding: 4.25rem 0 3.5rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#home" class="brand">
+        <span class="brand-symbol">~/</span>austin-nielson.stat
+      </a>
+
+      <button
+        class="mobile-toggle"
+        id="mobileMenuBtn"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+      >
+        <span>MENU</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navMenu">
+        <li class="nav-item">
+          <a href="#home" class="nav-link active">Home</a>
+        </li>
+
+        <li class="nav-item" id="projectsDropdownItem">
+          <button
+            type="button"
+            class="dropdown-toggle"
+            id="projectsDropdownBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <span>Projects</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <ul class="dropdown-menu" id="projectsDropdownMenu" role="menu">
+            <li role="none">
+              <a href="projects/f1-pitstop-anova.html" class="dropdown-link" role="menuitem">
+                <span class="dropdown-title">01. F1 Pit Stop Two-Factor ANOVA <span>&rarr;</span></span>
+                <span class="dropdown-tag">R &middot; emmeans &middot; Type III SS</span>
+              </a>
+            </li>
+            <li role="none">
+              <a href="projects/healthcare-cv-regression.html" class="dropdown-link" role="menuitem">
+                <span class="dropdown-title">02. Healthcare Cost CV &amp; Regression <span>&rarr;</span></span>
+                <span class="dropdown-tag">R &middot; rsample &middot; Linear Models</span>
+              </a>
+            </li>
+            <li role="none">
+              <a href="projects/skyscraper-leverage.html" class="dropdown-link" role="menuitem">
+                <span class="dropdown-title">03. Skyscraper Height &amp; Leverage <span>&rarr;</span></span>
+                <span class="dropdown-tag">R &middot; rvest &middot; Diagnostics</span>
+              </a>
+            </li>
+            <li role="none">
+              <a href="projects/housing-thermal-loocv.html" class="dropdown-link" role="menuitem">
+                <span class="dropdown-title">04. Housing &amp; Thermal LOOCV <span>&rarr;</span></span>
+                <span class="dropdown-tag">R &middot; Quarto &middot; Residual Checks</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a href="#about" class="nav-link">About</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-eyebrow">
+        <span class="status-dot"></span>
+        <span>Statistics Student at BYU &middot; Statistical Modeling &amp; R</span>
+      </div>
+
+      <h1 class="hero-title">
+        Turning messy data into<br />
+        <span id="typewriterText">decision-grade models</span><span class="cursor" aria-hidden="true"></span>
+      </h1>
+
+      <p class="hero-bio">
+        Hi, I’m <strong>Austin Nielson</strong>, a <strong>Statistics student at BYU</strong>. I build reproducible statistical analyses, linear &amp; ANOVA models, and cross-validated workflows in R and Quarto that explain real-world patterns clearly.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Selected Work &darr;</a>
+        <a href="https://www.linkedin.com/in/austin-nielson-1ba0661aa/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Connect on LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- Selected Projects Overview -->
+    <section id="projects" class="section">
+      <h2 class="section-header">// Featured Statistical Projects</h2>
+      <div class="grid-3">
+        <a href="projects/f1-pitstop-anova.html" class="card">
+          <div>
+            <h3>F1 Pit Stop Two-Factor ANOVA</h3>
+            <p>Additive two-factor ANOVA and marginal means across 19 drivers and weather conditions with Tukey and Bonferroni adjustments.</p>
+          </div>
+          <span class="card-meta">R &middot; emmeans &middot; car &rarr;</span>
+        </a>
+
+        <a href="projects/healthcare-cv-regression.html" class="card">
+          <div>
+            <h3>Healthcare Cost CV &amp; Regression</h3>
+            <p>20-fold cross-validation and multiple linear regression evaluating medical charges and regional healthcare spending effects.</p>
+          </div>
+          <span class="card-meta">R &middot; rsample &middot; tidyverse &rarr;</span>
+        </a>
+
+        <a href="projects/skyscraper-leverage.html" class="card">
+          <div>
+            <h3>Skyscraper Height &amp; Leverage</h3>
+            <p>Web-scraped height-by-floor regression in R evaluating leverage and influence diagnostics for extreme tall buildings.</p>
+          </div>
+          <span class="card-meta">R &middot; rvest &middot; ggplot2 &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <h2 class="section-header">// About &amp; Core Stack</h2>
+      <div class="about-grid">
+        <p class="about-text">
+          Statistics student at BYU focused on probability theory, mathematical statistics, regression diagnostics, and reproducible reporting. I prioritize clear assumptions, out-of-sample validation, and transparent communication of uncertainty.
+        </p>
+        <ul class="stack-list" aria-label="Technical Skills">
+          <li class="stack-pill">R (tidyverse, ggplot2)</li>
+          <li class="stack-pill">ANOVA &amp; emmeans</li>
+          <li class="stack-pill">Cross-Validation (rsample)</li>
+          <li class="stack-pill">Web Scraping (rvest)</li>
+          <li class="stack-pill">Quarto (.qmd)</li>
+          <li class="stack-pill">LaTeX</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Contact Footer -->
+  <footer id="contact" class="footer">
+    <div>
+      <span>&copy; 2026 Austin Nielson &middot; Statistics Student at BYU</span>
+    </div>
+
+    <div class="footer-links">
+      <a
+        href="https://www.linkedin.com/in/austin-nielson-1ba0661aa/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link"
+        aria-label="LinkedIn Profile"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+
+      <a
+        href="https://github.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link"
+        aria-label="GitHub Profile"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      navMenu.classList.toggle('active');
+    });
+
+    const projectsDropdownItem = document.getElementById('projectsDropdownItem');
+    const projectsDropdownBtn = document.getElementById('projectsDropdownBtn');
+    const projectsDropdownMenu = document.getElementById('projectsDropdownMenu');
+
+    projectsDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = projectsDropdownItem.classList.toggle('open');
+      projectsDropdownMenu.classList.toggle('show-mobile', isOpen);
+      projectsDropdownBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!projectsDropdownItem.contains(e.target)) {
+        projectsDropdownItem.classList.remove('open');
+        projectsDropdownMenu.classList.remove('show-mobile');
+        projectsDropdownBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const phrases = [
+      'decision-grade models',
+      'reproducible R analyses',
+      'calibrated estimates',
+      'clear statistical insights'
+    ];
+    const target = document.getElementById('typewriterText');
+    let phraseIdx = 0;
+    let charIdx = phrases[0].length;
+    let isDeleting = false;
+
+    function tickTypewriter() {
+      const current = phrases[phraseIdx];
+      if (isDeleting) {
+        charIdx--;
+      } else {
+        charIdx++;
+      }
+
+      target.textContent = current.slice(0, charIdx);
+
+      let delay = isDeleting ? 45 : 85;
+      if (!isDeleting && charIdx === current.length) {
+        delay = 2400;
+        isDeleting = true;
+      } else if (isDeleting && charIdx === 0) {
+        isDeleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        delay = 350;
+      }
+
+      setTimeout(tickTypewriter, delay);
+    }
+
+    setTimeout(tickTypewriter, 2600);
+  </script>
+</body>
+</html>
